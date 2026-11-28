@@ -1,0 +1,108 @@
+
+@startuml diagrama_clases
+
+title SISTEMA DE GESTION DE FINANZAS PERSONALES
+
+' Configuracion visual
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor #EAF2F8
+    BorderColor #2874A6
+    ArrowColor #2874A6
+    FontColor #17202A
+}
+
+' =================================
+' CLASE USUARIO
+' =================================
+
+class Usuario {
+    - _id: int
+    - _nombre: str
+    - _correo: str
+    - _contrasena_hash: str
+
+    + obtener_datos(): dict
+    + actualizar_datos(nombre, correo): void
+    + obtener_id(): int
+    + verificar_contrasena(contrasena): bool
+}
+
+' =================================
+' CLASE CUENTA
+' =================================
+
+class Cuenta {
+    - _id: int
+    - _nombre: str
+    - _saldo: Decimal
+
+    + depositar(monto): Decimal
+    + retirar(monto): Decimal
+    + consultar_saldo(): Decimal
+    + obtener_id(): int
+}
+
+' =================================
+' CLASE MOVIMIENTO
+' =================================
+
+class Movimiento {
+    - _id: int
+    - _tipo: str
+    - _monto: Decimal
+    - _descripcion: str
+    - _categoria_id: int
+    - _cuenta_id: int
+    - _fecha: date
+
+    + obtener_detalles(): dict
+}
+
+' =================================
+' CLASE CATEGORIA
+' =================================
+
+class Categoria {
+    - _id: int
+    - _nombre: str
+    - _tipo: str
+
+    + obtener_nombre(): str
+    + obtener_tipo(): str
+    + obtener_id(): int
+}
+
+' =================================
+' CLASE PRESUPUESTO
+' =================================
+
+class Presupuesto {
+    - _id: int
+    - _categoria_id: int
+    - _limite: Decimal
+    - _gastado: Decimal
+
+    + registrar_gasto(monto): str
+    + consultar_disponible(): Decimal
+    + verificar_alerta(): str
+}
+
+' =================================
+' RELACIONES ENTRE LAS CLASES
+' =================================
+
+Usuario "1" -- "0..*" Cuenta : posee
+
+Cuenta "1" -- "0..*" Movimiento : registra
+
+Categoria "1" -- "0..*" Movimiento : clasifica
+
+Categoria "1" -- "0..*" Presupuesto : tiene
+
+Presupuesto "1" -- "0..*" Movimiento : controla
+
+@enduml
