@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanPlan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #24365b;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        header h1 {
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 13px;
+            margin-top: 5px;
+            color: #d5dbea;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 210px;
+            background-color: #ffffff;
+            border-right: 1px solid #ddd;
+            padding: 25px 15px;
+        }
+
+        .sidebar h3 {
+            font-size: 13px;
+            color: #777;
+            margin: 5px 10px 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #444;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #e9edf5;
+            color: #24365b;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        main h2 {
+            color: #24365b;
+            margin-bottom: 22px;
+            font-size: 23px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border: 1px solid #e1e3e8;
+            border-radius: 6px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .card h3 {
+            margin-top: 12px;
+            font-size: 21px;
+            color: #24365b;
+        }
+
+        .income {
+            color: #27835d !important;
+        }
+
+        .expense {
+            color: #bd4545 !important;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border: 1px solid #e1e3e8;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .panel h3 {
+            color: #24365b;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 7px;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 1px solid #526b9e;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            background: #304a79;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:hover {
+            background: #24365b;
+        }
+
+        .secondary {
+            background: #e7e9ed;
+            color: #333;
+        }
+
+        .secondary:hover {
+            background: #d5d8df;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e5e5e5;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            color: #666;
+            background: #f8f8f8;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #e5e5e5;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            width: 0%;
+            background: #438b69;
+        }
+
+        .alert {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #fceaea;
+            color: #a33333;
+            font-size: 12px;
+            border: 1px solid #edcaca;
+        }
+
+        .advice {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+                padding: 10px;
+            }
+
+            .sidebar h3 {
+                display: none;
+            }
+
+            .sidebar a {
+                white-space: nowrap;
+                font-size: 12px;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FinanPlan</h1>
+    <p>Sistema de gestión presupuestal y finanzas familiares</p>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h3>MENÚ PRINCIPAL</h3>
+        <a class="active" href="#inicio">Resumen general</a>
+        <a href="#registro">Registrar movimiento</a>
+        <a href="#presupuesto">Presupuesto</a>
+        <a href="#historial">Historial</a>
+    </aside>
+
+    <main id="inicio">
+
+        <h2>Resumen financiero</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Saldo disponible</p>
+                <h3 id="saldo">$0</h3>
+            </div>
+
+            <div class="card">
+                <p>Total de ingresos</p>
+                <h3 class="income" id="ingresos">$0</h3>
+            </div>
+
+            <div class="card">
+                <p>Total de gastos</p>
+                <h3 class="expense" id="gastos">$0</h3>
+            </div>
+
+            <div class="card">
+                <p>Presupuesto</p>
+                <h3 id="presupuestoTotal">$0</h3>
+            </div>
+
+        </section>
+
+        <div class="content">
+
+            <div>
+
+                <section class="panel" id="registro">
+
+                    <h3>Registro de movimientos</h3>
+
+                    <form id="formulario">
+
+                        <label>Tipo de movimiento</label>
+                        <select id="tipo" required>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="egreso">Egreso</option>
+                        </select>
+
+                        <label>Valor en pesos colombianos</label>
+                        <input type="number" id="valor" min="1" required>
+
+                        <label>Categoría</label>
+                        <select id="categoria">
+                            <option>Alimentación</option>
+                            <option>Transporte</option>
+                            <option>Educación</option>
+                            <option>Vivienda</option>
+                            <option>Entretenimiento</option>
+                            <option>Salud</option>
+                            <option>Salario</option>
+                            <option>Otros</option>
+                        </select>
+
+                        <label>Descripción</label>
+                        <input type="text" id="descripcion" required>
+
+                        <label>Fecha</label>
+                        <input type="date" id="fecha" required>
+
+                        <button type="submit">Guardar registro</button>
+
+                    </form>
+
+                </section>
+
+                <section class="panel" id="historial">
+
+                    <h3>Historial de movimientos</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripción</th>
+                                <th>Categoría</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla">
+                            <tr>
+                                <td colspan="4">No hay registros disponibles.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </section>
+
+            </div>
+
+            <div>
+
+                <section class="panel" id="presupuesto">
+
+                    <h3>Control del presupuesto</h3>
+
+                    <label>Presupuesto mensual</label>
+                    <input type="number" id="limite" min="1"
+                    placeholder="Ingrese el valor">
+
+                    <button type="button" onclick="guardarPresupuesto()">
+                        Establecer presupuesto
+                    </button>
+
+                    <br><br>
+
+                    <p>Gastos registrados:</p>
+                    <h3 id="gastoPresupuesto">$0</h3>
+
+                    <div class="progress">
+                        <div class="progress-bar" id="barra"></div>
+                    </div>
+
+                    <p id="porcentaje">0% utilizado</p>
+
+                    <div class="alert" id="alerta"></div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h3>Recomendación</h3>
+
+                    <p class="advice">
+                        Llevar un control de los ingresos y gastos permite
+                        conocer mejor la situación económica. Es importante
+                        revisar los pequeños consumos diarios para evitar
+                        gastos innecesarios y mejorar el ahorro.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer>
+            FinanPlan - Proyecto académico de Ingeniería de Sistemas
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+let movimientos = JSON.parse(
+    localStorage.getItem("movimientosFinanPlan") || "[]"
+);
+
+let presupuesto = Number(
+    localStorage.getItem("presupuestoFinanPlan") || 0
+);
+
+function formato(valor) {
+    return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+    }).format(valor);
+}
+
+function actualizarPagina() {
+
+    let ingresos = 0;
+    let gastos = 0;
+
+    movimientos.forEach(function(movimiento) {
+
+        if (movimiento.tipo === "ingreso") {
+            ingresos += movimiento.valor;
+        } else {
+            gastos += movimiento.valor;
+        }
+
+    });
+
+    document.getElementById("saldo").textContent =
+        formato(ingresos - gastos);
+
+    document.getElementById("ingresos").textContent =
+        formato(ingresos);
+
+    document.getElementById("gastos").textContent =
+        formato(gastos);
+
+    document.getElementById("presupuestoTotal").textContent =
+        formato(presupuesto);
+
+    document.getElementById("gastoPresupuesto").textContent =
+        formato(gastos);
+
+    let porcentaje = presupuesto > 0
+        ? Math.round((gastos / presupuesto) * 100)
+        : 0;
+
+    document.getElementById("porcentaje").textContent =
+        porcentaje + "% utilizado";
+
+    document.getElementById("barra").style.width =
+        Math.min(porcentaje, 100) + "%";
+
+    let alerta = document.getElementById("alerta");
+
+    if (presupuesto > 0 && porcentaje >= 80) {
+
+        alerta.style.display = "block";
+
+        if (porcentaje > 100) {
+            alerta.textContent =
+                "Has superado el presupuesto establecido.";
+        } else {
+            alerta.textContent =
+                "Tus gastos están cerca del límite establecido.";
+        }
+
+    } else {
+        alerta.style.display = "none";
+    }
+
+    let tabla = document.getElementById("tabla");
+
+    if (movimientos.length === 0) {
+
+        tabla.innerHTML =
+            '<tr><td colspan="4">No hay registros disponibles.</td></tr>';
+
+    } else {
+
+        tabla.innerHTML = movimientos.slice().reverse().map(function(m) {
+
+            return `
+                <tr>
+                    <td>${escapar(m.descripcion)}</td>
+                    <td>${escapar(m.categoria)}</td>
+                    <td>${m.tipo === "ingreso" ? "Ingreso" : "Egreso"}</td>
+                    <td>${formato(m.valor)}</td>
+                </tr>
+            `;
+
+        }).join("");
+
+    }
+
+    localStorage.setItem(
+        "movimientosFinanPlan",
+        JSON.stringify(movimientos)
+    );
+
+    localStorage.setItem(
+        "presupuestoFinanPlan",
+        presupuesto
+    );
+
+}
+
+function escapar(texto) {
+    return String(texto).replace(/[&<>"']/g, function(c) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[c];
+    });
+}
+
+document.getElementById("formulario")
+.addEventListener("submit", function(evento) {
+
+    evento.preventDefault();
+
+    let tipo = document.getElementById("tipo").value;
+    let valor = Number(document.getElementById("valor").value);
+    let categoria = document.getElementById("categoria").value;
+    let descripcion = document.getElementById("descripcion").value.trim();
+    let fecha = document.getElementById("fecha").value;
+
+    if (!Number.isFinite(valor) || valor <= 0 ||
+        !descripcion || !fecha) {
+        alert("Verifique los datos ingresados.");
+        return;
+    }
+
+    movimientos.push({
+        tipo: tipo,
+        valor: valor,
+        categoria: categoria,
+        descripcion: descripcion,
+        fecha: fecha
+    });
+
+    this.reset();
+
+    document.getElementById("fecha").value =
+        new Date().toISOString().slice(0, 10);
+
+    actualizarPagina();
+
+});
+
+function guardarPresupuesto() {
+
+    let valor = Number(
+        document.getElementById("limite").value
+    );
+
+    if (!Number.isFinite(valor) || valor <= 0) {
+        alert("Ingrese un presupuesto válido.");
+        return;
+    }
+
+    presupuesto = valor;
+
+    actualizarPagina();
+
+    alert("Presupuesto guardado correctamente.");
+
+}
+
+document.getElementById("fecha").value =
+    new Date().toISOString().slice(0, 10);
+
+document.getElementById("limite").value =
+    presupuesto || "";
+
+actualizarPagina();
+
+</script>
+
+</body>
+</html>
+
